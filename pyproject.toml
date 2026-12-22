@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ConformalMSSA"
+version = "0.1.0"
+description = "Fast, pure-NumPy Conformalized Multivariate & Univariate Singular Spectrum Analysis (mSSA + SAMoSSA) with single-pass Gram-SVD, closed-form ridge LRF weights, AR stochastic residuals, missing-data imputation, and distribution-free conformal prediction intervals."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Valery Manokhin", email = "val@valeriy.ai" },
+]
+keywords = [
+    "conformal prediction",
+    "singular spectrum analysis",
+    "mSSA",
+    "SAMoSSA",
+    "multivariate time series",
+    "time series forecasting",
+    "imputation",
+    "prediction intervals",
+    "uncertainty quantification",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.22",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.59"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://conformalprediction.com/"
+Repository = "https://github.com/valeman/ConformalMSSA"
+Author = "https://valeriy.ai/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/conformal_mssa"]

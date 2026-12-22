@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "ConformalMSSA: Fast, Distribution-Free Conformalized Multivariate & Univariate Singular Spectrum Analysis"
+message: "If you use ConformalMSSA in your research or production systems, please cite it using this metadata."
+type: software
+authors:
+  - family-names: "Manokhin"
+    given-names: "Valery"
+    email: "val@valeriy.ai"
+    website: "https://valeriy.ai"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-22"
+repository-code: "https://github.com/valeman/ConformalMSSA"
+keywords:
+  - conformal prediction
+  - singular spectrum analysis
+  - mSSA
+  - time series forecasting
+  - uncertainty quantification
+  - multivariate time series
+  - distribution-free intervals
