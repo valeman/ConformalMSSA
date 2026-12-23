@@ -194,7 +194,7 @@ class ConformalMSSA:
         season_length: int = 1,
         lrf_ridge: float = 1e-3,
         conformal_decay: float = 0.995,
-        vol_lambda: float = 0.12,
+        vol_lambda: float = 0.16,
         online_aci: bool = True,
         aci_gamma: float = 0.015,
         nonnegative: str | bool = "auto",
@@ -448,7 +448,7 @@ class ConformalMSSA:
             vratio = self._diff_variance_ratio(Y_norm)
             if vratio < 0.02:
                 diff_used = True
-            elif vratio > 0.45 or T < 36:
+            elif vratio > 0.65 or T < 36:
                 diff_used = False
             else:
                 c0 = self._fit_ssa_core(Y_norm, obs_mask)
@@ -462,7 +462,7 @@ class ConformalMSSA:
                 t1_e = e1[-tail_n:]
                 m0 = float(np.nanmean(np.abs(t0_e))) if np.any(np.isfinite(t0_e)) else float("inf")
                 m1 = float(np.nanmean(np.abs(t1_e))) if np.any(np.isfinite(t1_e)) else float("inf")
-                if m1 < 0.97 * m0:
+                if m1 < 1.00 * m0:
                     diff_used = True
                     chosen_core = c1
                 else:
@@ -674,6 +674,14 @@ class ConformalMSSA:
                 False,
             )
             self._last_pred_1step = pw1
+            if self._hist_len >= 12:
+                tail_raw = self._hist_raw_buf[self._hist_len - 12 : self._hist_len]
+                for j in range(N):
+                    yv = float(tail_raw[-1, j])
+                    if float(np.ptp(tail_raw[:, j])) <= 1e-12 * (1.0 + abs(yv)):
+                        pt1[j] = yv
+                        lo1[j, 0] = yv
+                        hi1[j, 0] = yv
             if self._is_univariate:
                 return MSSAForecastResult(
                     point=pt1[:1].copy(),
@@ -862,6 +870,15 @@ class ConformalMSSA:
                 is_sorted,
             )
             self._last_pred_1step = pw1
+            # Strictly causal flat-tail guard (prevents stale width / drift on identically flat plateaus)
+            if self._hist_len >= 12:
+                tail_raw = self._hist_raw_buf[self._hist_len - 12 : self._hist_len]
+                for j in range(N):
+                    yv = float(tail_raw[-1, j])
+                    if float(np.ptp(tail_raw[:, j])) <= 1e-12 * (1.0 + abs(yv)):
+                        pt1[j] = yv
+                        lo1[j, :] = yv
+                        hi1[j, :] = yv
             if self._is_univariate:
                 return lo1[:1, :], hi1[:1, :], pt1[:1]
             return lo1[None, :, :], hi1[None, :, :], pt1[None, :]
